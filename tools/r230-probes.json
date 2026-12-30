@@ -1,0 +1,107 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": "'",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": ["1'200.00", null],
+    "min": "0",
+    "max": "500000000",
+    "extra": [
+      ["62.00", 6200],
+      ["63.00", 6300],
+      ["193.00", 19300],
+      ["-1.00", null],
+      ["12.345", null]
+    ],
+    "basis": "CH-PAKET-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+  },
+  "fields": {
+    "goodsValueField": {
+      "field": "goodsValueChf",
+      "outputId": "dueAtDeliveryRappen",
+      "evaluationDate": "2026-06-15",
+      "valid": ["80.00", 2449],
+      "cases": [
+        ["", null],
+        ["0.00", null],
+        ["-1.00", null],
+        ["5000000.01", null],
+        ["1'200.00", null]
+      ],
+      "basis": "Net goods value 0.01..5,000,000.00 CHF (excl. foreign/Swiss VAT)"
+    },
+    "shippingField": {
+      "field": "shippingChf",
+      "outputId": "orderSubtotalRappen",
+      "evaluationDate": "2026-06-15",
+      "valid": ["12.00", 9200],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["500000.01", null]
+      ],
+      "basis": "Shipping, packaging & ancillary transport costs 0.00..500,000.00 CHF (MWSTG Art. 54)"
+    },
+    "insuranceField": {
+      "field": "insuranceChf",
+      "outputId": "orderSubtotalRappen",
+      "evaluationDate": "2026-06-15",
+      "valid": ["5.00", 9700],
+      "cases": [
+        ["", null],
+        ["-0.50", null],
+        ["500000.01", null]
+      ],
+      "basis": "Transport insurance 0.00..500,000.00 CHF (MWSTG Art. 54)"
+    },
+    "estimatedCustomsDutyField": {
+      "field": "estimatedCustomsDutyChf",
+      "outputId": "recipientCustomsDutyRappen",
+      "evaluationDate": "2026-06-15",
+      "valid": ["10.00", 1000],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["500000.01", null]
+      ],
+      "basis": "Optional agricultural weight-based customs duty 0.00..500,000.00 CHF (0.00 for industrial goods)"
+    },
+    "customClearanceFeeField": {
+      "field": "customClearanceFeeChf",
+      "outputId": "dueAtDeliveryRappen",
+      "evaluationDate": "2026-06-15",
+      "valid": ["20.00", 2449],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["500.01", null]
+      ],
+      "basis": "Custom courier clearance fee 0.00..500.00 CHF excl. VAT"
+    }
+  },
+  "boundaries": {
+    "postEuStd63Boundary": {
+      "field": "goodsValueChf",
+      "outputId": "dueAtDeliveryRappen",
+      "evaluationDate": "2026-06-15",
+      "before": ["50.99", 0],
+      "at": ["51.00", 2120],
+      "after": ["51.01", 2120],
+      "basis": "Swiss Post FAQ practical 8.1% taxable cutoff CHF 63.00 (goods + 12.00 shipping = 62.99 / 63.00 / 63.01)"
+    },
+    "postEuCap70Boundary": {
+      "field": "goodsValueChf",
+      "outputId": "recipientClearanceFeeRappen",
+      "evaluationDate": "2026-06-15",
+      "before": ["1887.00", 6997],
+      "at": ["1888.00", 7000],
+      "after": ["1889.00", 7000],
+      "basis": "Swiss Post EU CHF 70.00 max clearance fee cap (13.00 + 3% * (goods + 12.00) capped at 70.00)"
+    }
+  }
+}

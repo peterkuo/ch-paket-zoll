@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ch-paket-zoll",
+  "cases": [
+    {
+      "id": "ch-01-post-eu-81-exempt-62",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d",
+        "POST-FAQ-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: CHF 52+10=62 (< CHF 63 Post practical threshold at 8.1%) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "52.00",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "6200",
+        "preClearanceBaseRappen": "6200",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "6200",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "6200",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-02-post-eu-81-taxable-63",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d",
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: CHF 53+10=63 (>= CHF 63 Post threshold) -> 14.89 fee + 6.31 VAT = 21.20 due"
+      ],
+      "input": {
+        "goodsValueChf": "53.00",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "6300",
+        "preClearanceBaseRappen": "6300",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1489",
+        "vatBaseRappen": "7789",
+        "recipientImportVatRappen": "631",
+        "dueAtDeliveryRappen": "2120",
+        "totalTaxAndFeesRappen": "2120",
+        "totalLandedCostRappen": "8420",
+        "effectiveOverheadBps": "3365",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-03-post-eu-26-exempt-193",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d",
+        "POST-FAQ-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: CHF 181+12=193 (< CHF 194 Post practical threshold at 2.6%) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "181.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "19300",
+        "preClearanceBaseRappen": "19300",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "19300",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "19300",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-04-post-eu-26-taxable-194",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d",
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: CHF 182+12=194 (>= CHF 194 Post threshold at 2.6%) -> 18.82 fee + 5.53 VAT = 24.35 due"
+      ],
+      "input": {
+        "goodsValueChf": "182.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "19400",
+        "preClearanceBaseRappen": "19400",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1882",
+        "vatBaseRappen": "21282",
+        "recipientImportVatRappen": "553",
+        "dueAtDeliveryRappen": "2435",
+        "totalTaxAndFeesRappen": "2435",
+        "totalLandedCostRappen": "21835",
+        "effectiveOverheadBps": "1255",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-05-post-eu-online-discount",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: EU Post + online discount (-1.50) on CHF 70+10=80 -> 13.90 fee + 7.61 VAT = 21.51 due"
+      ],
+      "input": {
+        "goodsValueChf": "70.00",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "1",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "8000",
+        "preClearanceBaseRappen": "8000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1390",
+        "vatBaseRappen": "9390",
+        "recipientImportVatRappen": "761",
+        "dueAtDeliveryRappen": "2151",
+        "totalTaxAndFeesRappen": "2151",
+        "totalLandedCostRappen": "10151",
+        "effectiveOverheadBps": "2689",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-06-post-row-insurance",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6: RoW Post (16.00 base) on 200+25+5=230 -> 22.90 fee + 20.48 VAT = 43.38 due"
+      ],
+      "input": {
+        "goodsValueChf": "200.00",
+        "shippingChf": "25.00",
+        "insuranceChf": "5.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_row",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "23000",
+        "preClearanceBaseRappen": "23000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2290",
+        "vatBaseRappen": "25290",
+        "recipientImportVatRappen": "2048",
+        "dueAtDeliveryRappen": "4338",
+        "totalTaxAndFeesRappen": "4338",
+        "totalLandedCostRappen": "27338",
+        "effectiveOverheadBps": "1886",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-07-post-eu-cap-70",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7: EU Post CHF 70.00 cap on 1950+50=2000 -> 70.00 capped fee + 167.67 VAT = 237.67 due"
+      ],
+      "input": {
+        "goodsValueChf": "1950.00",
+        "shippingChf": "50.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "200000",
+        "preClearanceBaseRappen": "200000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "7000",
+        "vatBaseRappen": "207000",
+        "recipientImportVatRappen": "16767",
+        "dueAtDeliveryRappen": "23767",
+        "totalTaxAndFeesRappen": "23767",
+        "totalLandedCostRappen": "223767",
+        "effectiveOverheadBps": "1188",
+        "swissPostCapApplied": true
+      }
+    },
+    {
+      "id": "ch-08-post-row-online-exact-70",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8: RoW Post online discount (14.50 + 55.50 = exact 70.00) on 1800+50=1850 -> 70.00 fee + 155.52 VAT"
+      ],
+      "input": {
+        "goodsValueChf": "1800.00",
+        "shippingChf": "50.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_row",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "1",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "185000",
+        "preClearanceBaseRappen": "185000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "7000",
+        "vatBaseRappen": "192000",
+        "recipientImportVatRappen": "15552",
+        "dueAtDeliveryRappen": "22552",
+        "totalTaxAndFeesRappen": "22552",
+        "totalLandedCostRappen": "207552",
+        "effectiveOverheadBps": "1219",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-09-ddp-small-parcel-50",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-7-3b",
+        "MWSTG-20a"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9: Registered DDP CHF 40+10=50 -> 4.05 checkout VAT from CHF 0.01, 0.00 due at delivery"
+      ],
+      "input": {
+        "goodsValueChf": "40.00",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "registered_ddp",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "5000",
+        "preClearanceBaseRappen": "5000",
+        "isRegisteredDdp": true,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "405",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "5000",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "405",
+        "totalLandedCostRappen": "5405",
+        "effectiveOverheadBps": "810",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-10-ddp-nonzero-duty-recipient-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-7-3b",
+        "MWSTG-20a"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 10: Registered full DDP with non-zero 12.00 duty -> recipient owes 0.00 at delivery, 3.51 checkout VAT"
+      ],
+      "input": {
+        "goodsValueChf": "120.00",
+        "shippingChf": "15.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "12.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "registered_ddp",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "13500",
+        "preClearanceBaseRappen": "14700",
+        "isRegisteredDdp": true,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "351",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "13500",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "351",
+        "totalLandedCostRappen": "13851",
+        "effectiveOverheadBps": "260",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-11-gift-exempt-100-plus-ship",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1a",
+        "BAZG-R-18-03"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 11: Private gift exact 100.00 goods + 25.00 shipping -> exempt (shipping excluded from gift cap)"
+      ],
+      "input": {
+        "goodsValueChf": "100.00",
+        "shippingChf": "25.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "private_gift",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "12500",
+        "preClearanceBaseRappen": "12500",
+        "isRegisteredDdp": false,
+        "isGiftExempt": true,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "0",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "12500",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-12-gift-cliff-100-05-taxed",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1a",
+        "MWSTG-54"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 12: Private gift 100.05 goods + 25.00 shipping -> cliff lost, 16.75 fee + 11.49 VAT = 28.24 due"
+      ],
+      "input": {
+        "goodsValueChf": "100.05",
+        "shippingChf": "25.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "private_gift",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "12505",
+        "preClearanceBaseRappen": "12505",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1675",
+        "vatBaseRappen": "14180",
+        "recipientImportVatRappen": "1149",
+        "dueAtDeliveryRappen": "2824",
+        "totalTaxAndFeesRappen": "2824",
+        "totalLandedCostRappen": "15329",
+        "effectiveOverheadBps": "2258",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-13-agri-duty-12-custom-courier-vat-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-DUTY-5",
+        "SR-641.204-1d"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 13: Agri duty 12.00 + custom courier 25.00 at 2.6% -> VAT 4.47 <= 5.00 exempt, 37.00 due"
+      ],
+      "input": {
+        "goodsValueChf": "120.00",
+        "shippingChf": "15.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "12.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "25.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "13500",
+        "preClearanceBaseRappen": "14700",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "1200",
+        "recipientClearanceFeeRappen": "2500",
+        "vatBaseRappen": "17200",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "3700",
+        "totalTaxAndFeesRappen": "3700",
+        "totalLandedCostRappen": "17200",
+        "effectiveOverheadBps": "2741",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-14-agri-duty-5-both-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-DUTY-5",
+        "SR-641.204-1d"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 14: Exact 5.00 duty waived (<= 5.00) and 55.00 < 63.00 -> both duty & VAT exempt"
+      ],
+      "input": {
+        "goodsValueChf": "45.00",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "5.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "5500",
+        "preClearanceBaseRappen": "5500",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "5500",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "5500",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-15-r69-ordinary-fee-pushes-vat-over-5",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-R-69-02-2.4",
+        "MWSTG-54"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 15: R-69-02 § 2.4 ordinary clearance 50.00 + 20.00 fee = 70.00 base -> 5.67 VAT (> 5), 25.67 due"
+      ],
+      "input": {
+        "goodsValueChf": "50.00",
+        "shippingChf": "0.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "ordinary_fee_charged",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "5000",
+        "preClearanceBaseRappen": "5000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2000",
+        "vatBaseRappen": "7000",
+        "recipientImportVatRappen": "567",
+        "dueAtDeliveryRappen": "2567",
+        "totalTaxAndFeesRappen": "2567",
+        "totalLandedCostRappen": "7567",
+        "effectiveOverheadBps": "5134",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-16-r69-ordinary-fee-vat-stays-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-R-69-02-2.4",
+        "SR-641.204-1d"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 16: R-69-02 § 2.4 ordinary clearance 30.00 + 20.00 fee = 50.00 base -> VAT 4.05 <= 5 exempt, 20.00 fee kept"
+      ],
+      "input": {
+        "goodsValueChf": "30.00",
+        "shippingChf": "0.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "ordinary_fee_charged",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "3000",
+        "preClearanceBaseRappen": "3000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": true,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2000",
+        "vatBaseRappen": "5000",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "2000",
+        "totalTaxAndFeesRappen": "2000",
+        "totalLandedCostRappen": "5000",
+        "effectiveOverheadBps": "6667",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-17-default-preset-eu-post-92",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-54",
+        "POST-2026"
+      ],
+      "derivation": [
+        "Default preset EU Post 80+12=92 -> 15.76 fee + 8.73 VAT = 24.49 due"
+      ],
+      "input": {
+        "goodsValueChf": "80.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "9200",
+        "preClearanceBaseRappen": "9200",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1576",
+        "vatBaseRappen": "10776",
+        "recipientImportVatRappen": "873",
+        "dueAtDeliveryRappen": "2449",
+        "totalTaxAndFeesRappen": "2449",
+        "totalLandedCostRappen": "11649",
+        "effectiveOverheadBps": "2662",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-18-books-preset-exempt-162",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-25",
+        "POST-FAQ-2026"
+      ],
+      "derivation": [
+        "Books 2.6% preset 150+12=162 (< 194) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "150.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "16200",
+        "preClearanceBaseRappen": "16200",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "16200",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "16200",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-19-ddp-preset-92-saves-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "MWSTG-20a"
+      ],
+      "derivation": [
+        "Registered DDP preset 80+12=92 -> 7.45 checkout VAT, 0.00 due at delivery"
+      ],
+      "input": {
+        "goodsValueChf": "80.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "registered_ddp",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "9200",
+        "preClearanceBaseRappen": "9200",
+        "isRegisteredDdp": true,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "745",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "9200",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "745",
+        "totalLandedCostRappen": "9945",
+        "effectiveOverheadBps": "810",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-20-post-row-81-exempt-62-99",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "POST-FAQ-2026"
+      ],
+      "derivation": [
+        "RoW Post 8.1% exact CHF 62.99 (< 63.00) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "52.99",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_row",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "6299",
+        "preClearanceBaseRappen": "6299",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "6299",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "6299",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-21-post-row-26-exempt-193-99",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "POST-FAQ-2026"
+      ],
+      "derivation": [
+        "RoW Post 2.6% exact CHF 193.99 (< 194.00) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "181.99",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_row",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "19399",
+        "preClearanceBaseRappen": "19399",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "19399",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "19399",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-22-post-row-online-discount-200",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "POST-2026"
+      ],
+      "derivation": [
+        "RoW Post online discount (14.50 + 6.00 = 20.50) on 180+20=200 -> 20.50 fee + 17.86 VAT = 38.36 due"
+      ],
+      "input": {
+        "goodsValueChf": "180.00",
+        "shippingChf": "20.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_row",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "1",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "20000",
+        "preClearanceBaseRappen": "20000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2050",
+        "vatBaseRappen": "22050",
+        "recipientImportVatRappen": "1786",
+        "dueAtDeliveryRappen": "3836",
+        "totalTaxAndFeesRappen": "3836",
+        "totalLandedCostRappen": "23836",
+        "effectiveOverheadBps": "1918",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-23-custom-courier-simplified-rounded-61-79-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d"
+      ],
+      "derivation": [
+        "Custom courier simplified mode rounded VAT: 61.79 * 8.1% = 5.00499 -> CHF 5.00 (<= 5.00) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "51.79",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "6179",
+        "preClearanceBaseRappen": "6179",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "6179",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "6179",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-24-custom-courier-simplified-rounded-61-80-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d",
+        "MWSTG-54"
+      ],
+      "derivation": [
+        "Custom courier simplified mode rounded VAT: 61.80 * 8.1% = 5.00580 -> CHF 5.01 (> 5.00) -> 20.00 fee + 6.63 VAT"
+      ],
+      "input": {
+        "goodsValueChf": "51.80",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "6180",
+        "preClearanceBaseRappen": "6180",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2000",
+        "vatBaseRappen": "8180",
+        "recipientImportVatRappen": "663",
+        "dueAtDeliveryRappen": "2663",
+        "totalTaxAndFeesRappen": "2663",
+        "totalLandedCostRappen": "8843",
+        "effectiveOverheadBps": "4309",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-25-custom-courier-simplified-rounded-192-49-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d"
+      ],
+      "derivation": [
+        "Custom courier simplified mode rounded VAT: 192.49 * 2.6% = 5.00474 -> CHF 5.00 (<= 5.00) -> exempt"
+      ],
+      "input": {
+        "goodsValueChf": "180.19",
+        "shippingChf": "12.30",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "19249",
+        "preClearanceBaseRappen": "19249",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": true,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "0",
+        "vatBaseRappen": "19249",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "0",
+        "totalTaxAndFeesRappen": "0",
+        "totalLandedCostRappen": "19249",
+        "effectiveOverheadBps": "0",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-26-custom-courier-simplified-rounded-192-50-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1d",
+        "MWSTG-54"
+      ],
+      "derivation": [
+        "Custom courier simplified mode rounded VAT: 192.50 * 2.6% = 5.00500 -> CHF 5.01 (> 5.00) -> 20.00 fee + 5.53 VAT"
+      ],
+      "input": {
+        "goodsValueChf": "180.20",
+        "shippingChf": "12.30",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "19250",
+        "preClearanceBaseRappen": "19250",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2000",
+        "vatBaseRappen": "21250",
+        "recipientImportVatRappen": "553",
+        "dueAtDeliveryRappen": "2553",
+        "totalTaxAndFeesRappen": "2553",
+        "totalLandedCostRappen": "21803",
+        "effectiveOverheadBps": "1326",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-27-ordinary-post-eu-low-value-50",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-R-69-02-2.4",
+        "POST-2026"
+      ],
+      "derivation": [
+        "Ordinary mode with Post EU on 50.00 -> 14.50 fee + 50.00 = 64.50 base -> 5.22 VAT (> 5), 19.72 due"
+      ],
+      "input": {
+        "goodsValueChf": "50.00",
+        "shippingChf": "0.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "ordinary_fee_charged",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "5000",
+        "preClearanceBaseRappen": "5000",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1450",
+        "vatBaseRappen": "6450",
+        "recipientImportVatRappen": "522",
+        "dueAtDeliveryRappen": "1972",
+        "totalTaxAndFeesRappen": "1972",
+        "totalLandedCostRappen": "6972",
+        "effectiveOverheadBps": "3944",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-28-ordinary-gift-exempt-keeps-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SR-641.204-1a",
+        "BAZG-R-69-02-2.4"
+      ],
+      "derivation": [
+        "Private gift <= 100 under ordinary_fee_charged: VAT/duty 0, fixed courier fee 20.00 remains payable"
+      ],
+      "input": {
+        "goodsValueChf": "90.00",
+        "shippingChf": "15.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "private_gift",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "ordinary_fee_charged",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "10500",
+        "preClearanceBaseRappen": "10500",
+        "isRegisteredDdp": false,
+        "isGiftExempt": true,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "2000",
+        "vatBaseRappen": "0",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "2000",
+        "totalTaxAndFeesRappen": "2000",
+        "totalLandedCostRappen": "12500",
+        "effectiveOverheadBps": "1905",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-29-agri-duty-8-post-eu-vat-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-DUTY-5",
+        "POST-2026"
+      ],
+      "derivation": [
+        "Agri duty 8.00 via Post EU on 100+10=110 at 2.6% -> duty 8.00 + fee 16.54, VAT 3.50 <= 5 exempt -> 24.54 due"
+      ],
+      "input": {
+        "goodsValueChf": "100.00",
+        "shippingChf": "10.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "8.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "11000",
+        "preClearanceBaseRappen": "11800",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "800",
+        "recipientClearanceFeeRappen": "1654",
+        "vatBaseRappen": "13454",
+        "recipientImportVatRappen": "0",
+        "dueAtDeliveryRappen": "2454",
+        "totalTaxAndFeesRappen": "2454",
+        "totalLandedCostRappen": "13454",
+        "effectiveOverheadBps": "2231",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-30-agri-duty-15-custom-courier-26-vat-charged",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "BAZG-DUTY-5",
+        "MWSTG-54"
+      ],
+      "derivation": [
+        "Agri duty 15.00 + custom courier 25.00 on 200+20 at 2.6% -> base 260.00, VAT 6.76 > 5 -> 46.76 due"
+      ],
+      "input": {
+        "goodsValueChf": "200.00",
+        "shippingChf": "20.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "15.00",
+        "vatRatePct": "2.6",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "custom_courier",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "25.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "22000",
+        "preClearanceBaseRappen": "23500",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "1500",
+        "recipientClearanceFeeRappen": "2500",
+        "vatBaseRappen": "26000",
+        "recipientImportVatRappen": "676",
+        "dueAtDeliveryRappen": "4676",
+        "totalTaxAndFeesRappen": "4676",
+        "totalLandedCostRappen": "26676",
+        "effectiveOverheadBps": "2125",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-31-jan1-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "MWSTG-2026"
+      ],
+      "derivation": [
+        "Active 2026 law window start 2026-01-01"
+      ],
+      "input": {
+        "goodsValueChf": "80.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "9200",
+        "preClearanceBaseRappen": "9200",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1576",
+        "vatBaseRappen": "10776",
+        "recipientImportVatRappen": "873",
+        "dueAtDeliveryRappen": "2449",
+        "totalTaxAndFeesRappen": "2449",
+        "totalLandedCostRappen": "11649",
+        "effectiveOverheadBps": "2662",
+        "swissPostCapApplied": false
+      }
+    },
+    {
+      "id": "ch-32-dec31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-parcel-import-vat-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "MWSTG-2026"
+      ],
+      "derivation": [
+        "Active 2026 law window end 2026-12-31"
+      ],
+      "input": {
+        "goodsValueChf": "80.00",
+        "shippingChf": "12.00",
+        "insuranceChf": "0.00",
+        "estimatedCustomsDutyChf": "0.00",
+        "vatRatePct": "8.1",
+        "shipmentType": "commercial_order",
+        "sellerRegime": "recipient_dap",
+        "carrier": "post_eu",
+        "clearanceMode": "simplified_fee_waived",
+        "onlinePayDiscount": "0",
+        "customClearanceFeeChf": "20.00"
+      },
+      "expected": {
+        "orderSubtotalRappen": "9200",
+        "preClearanceBaseRappen": "9200",
+        "isRegisteredDdp": false,
+        "isGiftExempt": false,
+        "isDeMinimisExempt": false,
+        "isOrdinaryFeeOnly": false,
+        "checkoutVatRappen": "0",
+        "recipientCustomsDutyRappen": "0",
+        "recipientClearanceFeeRappen": "1576",
+        "vatBaseRappen": "10776",
+        "recipientImportVatRappen": "873",
+        "dueAtDeliveryRappen": "2449",
+        "totalTaxAndFeesRappen": "2449",
+        "totalLandedCostRappen": "11649",
+        "effectiveOverheadBps": "2662",
+        "swissPostCapApplied": false
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": "'",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1'200.00",
+        null
+      ],
+      "min": "0",
+      "max": "500000000",
+      "extra": [
+        [
+          "62.00",
+          6200
+        ],
+        [
+          "63.00",
+          6300
+        ],
+        [
+          "193.00",
+          19300
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "CH-PAKET-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+    },
+    "fields": {
+      "goodsValueField": {
+        "field": "goodsValueChf",
+        "outputId": "dueAtDeliveryRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "80.00",
+          2449
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ],
+          [
+            "1'200.00",
+            null
+          ]
+        ],
+        "basis": "Net goods value 0.01..5,000,000.00 CHF (excl. foreign/Swiss VAT)"
+      },
+      "shippingField": {
+        "field": "shippingChf",
+        "outputId": "orderSubtotalRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "12.00",
+          9200
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "Shipping, packaging & ancillary transport costs 0.00..500,000.00 CHF (MWSTG Art. 54)"
+      },
+      "insuranceField": {
+        "field": "insuranceChf",
+        "outputId": "orderSubtotalRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "5.00",
+          9700
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.50",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "Transport insurance 0.00..500,000.00 CHF (MWSTG Art. 54)"
+      },
+      "estimatedCustomsDutyField": {
+        "field": "estimatedCustomsDutyChf",
+        "outputId": "recipientCustomsDutyRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "10.00",
+          1000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "Optional agricultural weight-based customs duty 0.00..500,000.00 CHF (0.00 for industrial goods)"
+      },
+      "customClearanceFeeField": {
+        "field": "customClearanceFeeChf",
+        "outputId": "dueAtDeliveryRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "20.00",
+          2449
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500.01",
+            null
+          ]
+        ],
+        "basis": "Custom courier clearance fee 0.00..500.00 CHF excl. VAT"
+      }
+    },
+    "boundaries": {
+      "postEuStd63Boundary": {
+        "field": "goodsValueChf",
+        "outputId": "dueAtDeliveryRappen",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "50.99",
+          0
+        ],
+        "at": [
+          "51.00",
+          2120
+        ],
+        "after": [
+          "51.01",
+          2120
+        ],
+        "basis": "Swiss Post FAQ practical 8.1% taxable cutoff CHF 63.00 (goods + 12.00 shipping = 62.99 / 63.00 / 63.01)"
+      },
+      "postEuCap70Boundary": {
+        "field": "goodsValueChf",
+        "outputId": "recipientClearanceFeeRappen",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "1887.00",
+          6997
+        ],
+        "at": [
+          "1888.00",
+          7000
+        ],
+        "after": [
+          "1889.00",
+          7000
+        ],
+        "basis": "Swiss Post EU CHF 70.00 max clearance fee cap (13.00 + 3% * (goods + 12.00) capped at 70.00)"
+      }
+    }
+  }
+}

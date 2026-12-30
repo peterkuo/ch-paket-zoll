@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "瑞士 2026 跨境網購包裹進口增值稅（8.1%／2.6%）、CHF 5 稅額免徵門檻、瑞士郵政清關費（EU CHF 13／非歐盟 CHF 16 ＋ 3%，上限 CHF 70，線上繳費折 CHF 1.50）、BAZG R-69-02 § 2.4 一般清關費計入稅基、MWSTG Art. 7(3)(b)/20a 已註冊平台 DDP 結帳代徵與 CHF 100 私人贈禮免稅之德英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ch-paket-zoll-2026",
+      "name": "輸入商品淨值、運費包裝、保險、農業關稅、MWST 稅率、包裹類型、賣家 DDP/DAP 狀態、承運商與清關模式，即時試算收件應付總額、進口增值稅、清關手續費與到岸總成本並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 52px，首屏即見 2026 收件應付總額、狀態標籤與四項關鍵指標",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "瑞士跨境網購消費者於手機下單或收件前核對 CHF 5 免稅懸崖、郵政清關費與 DDP 結帳差異"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 36px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 BAZG 進口稅基、Post CH 清關費上限與 R-69-02 一般清關差異"
+        }
+      ]
+    }
+  ]
+}

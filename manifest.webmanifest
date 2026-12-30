@@ -1,0 +1,14 @@
+{
+  "name": "Schweiz Paket-Zoll & Einfuhrsteuer (2026)",
+  "short_name": "Paket-Zoll CH",
+  "description": "2026 BAZG & Post CH Import VAT (8.1% / 2.6%), CHF 5 de minimis, Verzollungskosten & DDP/DAP calculator — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

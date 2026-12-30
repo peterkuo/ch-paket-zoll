@@ -1,0 +1,64 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "CH-PAKET-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)",
+      "regional": true
+    },
+    "goodsValueField": {
+      "kind": "field",
+      "basis": "Net goods value 0.01..5,000,000.00 CHF (excl. foreign/Swiss VAT)",
+      "regional": true
+    },
+    "shippingField": {
+      "kind": "field",
+      "basis": "Shipping, packaging & ancillary transport costs 0.00..500,000.00 CHF (MWSTG Art. 54)",
+      "regional": true
+    },
+    "insuranceField": {
+      "kind": "field",
+      "basis": "Transport insurance 0.00..500,000.00 CHF (MWSTG Art. 54)",
+      "regional": true
+    },
+    "estimatedCustomsDutyField": {
+      "kind": "field",
+      "basis": "Optional agricultural weight-based customs duty 0.00..500,000.00 CHF (0.00 for industrial goods)",
+      "regional": true
+    },
+    "customClearanceFeeField": {
+      "kind": "field",
+      "basis": "Custom courier clearance fee 0.00..500.00 CHF excl. VAT",
+      "regional": true
+    },
+    "postEuStd63Boundary": {
+      "kind": "boundary",
+      "basis": "Swiss Post FAQ practical 8.1% taxable cutoff CHF 63.00 (goods + 12.00 shipping = 62.99 / 63.00 / 63.01)",
+      "regional": true
+    },
+    "postEuCap70Boundary": {
+      "kind": "boundary",
+      "basis": "Swiss Post EU CHF 70.00 max clearance fee cap (13.00 + 3% * (goods + 12.00) capped at 70.00)",
+      "regional": true
+    }
+  }
+}

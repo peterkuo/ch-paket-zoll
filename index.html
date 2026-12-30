@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="de-CH" data-region="CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Schweiz 2026 Paket-Zoll, Einfuhrsteuer (8,1% / 2,6%), 5-CHF-Freigrenze, Post-Verzollungskosten &amp; DDP/DAP Rechner — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Schweiz Paket-Zoll &amp; Einfuhrsteuer Rechner (2026)">
+  <meta property="og:description" content="Präziser BigInt-Rappen-Rechner für Schweizer Online-Shopping-Pakete 2026: BAZG Einfuhrsteuer 8,1%/2,6%, 5-CHF-Grenze, Post CH Verzollung (CHF 13/16 + 3%, max. CHF 70), R-69-02 &amp; DDP.">
+  <title>Schweiz Paket-Zoll &amp; Einfuhrsteuer (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M12 7v10M7 12h10"/></svg>
+          <strong id="appTitle" data-text="appTitle">Schweiz Paket-Zoll &amp; Einfuhrsteuer</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">CH · 2026 BAZG</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language to English" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Rückgängig" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Wiederholen" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="App-Link teilen" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hilfe und Einstellungen" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Hinweis: Das Prüffenster für 2026 ist erreicht. Bitte aktuelle BAZG-, ESTV- und Post-Tarife prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Gespeicherte Daten konnten nicht gelesen werden oder sind inkompatibel. Standardwerte sind aktiv.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Speicher zurücksetzen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Bitte Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Rechner-Bereiche" data-aria-label="ariaMobileTabs">
+      <button id="tabBtnResult" type="button" role="tab" aria-selected="true" aria-controls="panelResult" class="tab-btn is-active" data-tab="result" data-text="tabResult">Ergebnis</button>
+      <button id="tabBtnInput" type="button" role="tab" aria-selected="false" aria-controls="panelInput" tabindex="-1" class="tab-btn" data-tab="input" data-text="tabInput">Eingaben</button>
+      <button id="tabBtnDetail" type="button" role="tab" aria-selected="false" aria-controls="panelDetail" tabindex="-1" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <div class="result-col">
+        <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabBtnResult" data-panel="result" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabelOut" class="label" data-text="heroLabel">Bei Zustellung fällig (Importkosten 2026)</span>
+            <span id="statusPill" class="status-pill" data-status="warn">Abgabenpflichtig bei Zustellung</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroTotalOut" dir="ltr">CHF 24.49</output>
+            <span id="heroSubOut" class="sub-metric num" dir="ltr">MWST CHF 8.73 + Verzollung CHF 15.76 · Gesamtkosten CHF 116.49</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barOrderLabel">Ware + Versand</span>
+              <div class="bar-track"><span id="barOrderFill" class="bar-fill"></span></div>
+              <strong id="barOrderVal" class="bar-val num" dir="ltr">CHF 92.00</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barVatBaseLabel">MWST-Basis</span>
+              <div class="bar-track"><span id="barVatBaseFill" class="bar-fill is-info"></span></div>
+              <strong id="barVatBaseVal" class="bar-val num" dir="ltr">CHF 107.76</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barDueLabel">Importkosten</span>
+              <div class="bar-track"><span id="barDueFill" class="bar-fill is-warn"></span></div>
+              <strong id="barDueVal" class="bar-val num accent-text" dir="ltr">CHF 24.49</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barLandedLabel">Gesamtkosten</span>
+              <div class="bar-track"><span id="barLandedFill" class="bar-fill is-winner"></span></div>
+              <strong id="barLandedVal" class="bar-val num" dir="ltr">CHF 116.49</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiImportVatLabel">Einfuhrsteuer (MWST)</span>
+              <strong id="importVatOut" class="num accent-text" dir="ltr">CHF 8.73</strong>
+              <small id="importVatSub" class="cell-sub num" dir="ltr">8,1 % auf CHF 107.76</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiClearanceLabel">Verzollungskosten</span>
+              <strong id="clearanceOut" class="num" dir="ltr">CHF 15.76</strong>
+              <small id="clearanceSub" class="cell-sub num" dir="ltr">Post EU (exkl. MWST)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiCheckoutVatLabel">Checkout-MWST (DDP)</span>
+              <strong id="checkoutVatOut" class="num" dir="ltr">CHF 0.00</strong>
+              <small id="checkoutVatSub" class="cell-sub num" dir="ltr">DAP (nicht im Checkout)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiLandedLabel">Gesamtkosten total</span>
+              <strong id="landedOut" class="num accent-text" dir="ltr">CHF 116.49</strong>
+              <small id="landedSub" class="cell-sub num" dir="ltr">Aufschlag: 26.62 %</small>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Zusammenfassung kopieren</button>
+            <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exportieren</button>
+            <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 drucken</button>
+            <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Teilen</button>
+            <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Szenario anhängen</button>
+          </div>
+        </section>
+
+        <section id="panelDetail" class="card detail-card" role="tabpanel" aria-labelledby="tabBtnDetail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">BAZG 2026 Bemessungsgrundlage &amp; Verfahren</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktive Regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowOrderSubtotalLabel">Warenwert + Versand/Verpackung + Versicherung</td>
+                <td id="rowOrderSubtotalOut" class="num" dir="ltr">CHF 92.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowDutyLabel">Zollabgaben Empfänger (Industriezölle 0 %)</td>
+                <td id="rowDutyOut" class="num" dir="ltr">CHF 0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowClearanceLabel">Verzollungskosten (exkl. MWST, in MWST-Basis)</td>
+                <td id="rowClearanceOut" class="num" dir="ltr">CHF 15.76</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatBaseLabel">MWST-Bemessungsgrundlage (Art. 54 MWSTG)</td>
+                <td id="rowVatBaseOut" class="num" dir="ltr">CHF 107.76</td>
+              </tr>
+              <tr>
+                <td data-text="rowTaxModeLabel">Abgaben- &amp; Verfahrensstatus</td>
+                <td id="rowTaxModeOut" class="num" dir="ltr">Abgabenpflichtig bei Zustellung</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </section>
+      </div>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabBtnInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Sendung, Händler-Status &amp; Verzollung</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Zurücksetzen</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="Szenario-Vorlagen" data-aria-label="ariaPresets">
+          <button id="presetEuPostBtn" type="button" class="chip-btn is-active" data-text="presetEuPost">EU-Shop CHF 92</button>
+          <button id="presetBooksBtn" type="button" class="chip-btn" data-text="presetBooks">Bücher 2,6 % frei</button>
+          <button id="presetDdpBtn" type="button" class="chip-btn" data-text="presetDdp">DDP-Plattform</button>
+          <button id="presetOrdinaryBtn" type="button" class="chip-btn" data-text="presetOrdinary">Ordentl. Kurier</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="goodsValueLabel">Warenwert netto (CHF, ohne ausl./CH-MWST)</span>
+            <input id="goodsValueIn" type="text" inputmode="decimal" autocomplete="off" value="80.00">
+            <small class="field-hint" data-text="goodsValueHint">Netto-Kaufpreis (oder Marktwert bei Geschenken). Bei Geschenken gilt CHF 100 nur für den reinen Warenwert.</small>
+          </label>
+          <label class="field">
+            <span data-text="shippingLabel">Versand, Verpackung &amp; Nebenkosten (CHF)</span>
+            <input id="shippingIn" type="text" inputmode="decimal" autocomplete="off" value="12.00">
+          </label>
+          <label class="field">
+            <span data-text="insuranceLabel">Transportversicherung (CHF)</span>
+            <input id="insuranceIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="vatRateLabel">MWST-Steuersatz (Einfuhr / Inland 2026)</span>
+            <select id="vatRatePctIn">
+              <option value="8.1" data-text="vat81Opt">8,1 % — Normalsatz (Elektronik, Kleidung, Kosmetik)</option>
+              <option value="2.6" data-text="vat26Opt">2,6 % — Reduziert (Bücher, Lebensmittel, Medikamente, Monatshygiene)</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span data-text="shipmentTypeLabel">Sendungsart</span>
+            <select id="shipmentTypeIn">
+              <option value="commercial_order" data-text="typeCommercialOpt">Online-Einkauf / Warensendung (Post &amp; Kurier)</option>
+              <option value="private_gift" data-text="typeGiftOpt">Privatgeschenk von Privat an Privat (≤ CHF 100 Warenwert frei)</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span data-text="sellerRegimeLabel">Händler- / Plattform-Status (vom Nutzer bestätigt)</span>
+            <select id="sellerRegimeIn">
+              <option value="recipient_dap" data-text="regimeDapOpt">Unregistriert / DAP (Empfänger zahlt Importkosten bei Zustellung)</option>
+              <option value="registered_ddp" data-text="regimeDdpOpt">MWST-registriert / Full DDP (CH-MWST ab CHF 0.01 im Checkout)</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="carrierSectionTitle">Transporteur, Verzollungsverfahren &amp; Agrarzoll</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="carrierLabel">Transporteur / Verzollungstarif</span>
+              <select id="carrierIn">
+                <option value="post_eu" data-text="carrierPostEuOpt">Die Post — EU &amp; Überseegebiete (CHF 13 + 3 %, max. CHF 70)</option>
+                <option value="post_row" data-text="carrierPostRowOpt">Die Post — Übrige Länder / Welt (CHF 16 + 3 %, max. CHF 70)</option>
+                <option value="custom_courier" data-text="carrierCustomOpt">Kurier / Eigene Gebühr (DHL, UPS, FedEx, DPD)</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-text="clearanceModeLabel">Verzollungsverfahren (BAZG R-69-02 § 2.4)</span>
+              <select id="clearanceModeIn">
+                <option value="simplified_fee_waived" data-text="modeSimplifiedOpt">Vereinfacht — Gebühr entfällt bei abgabenfreier Sendung (Post)</option>
+                <option value="ordinary_fee_charged" data-text="modeOrdinaryOpt">Ordentlich (e-dec) — Gebühr zählt vor 5-CHF-Prüfung zur MWST-Basis</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-text="onlineDiscountLabel">Post-App Onlinezahlung («Importkosten online bezahlen»)</span>
+              <select id="onlinePayDiscountIn">
+                <option value="0" data-text="onlineNoOpt">Standard (kein Online-Rabatt)</option>
+                <option value="1" data-text="onlineYesOpt">Ja — CHF 1.50 Rabatt auf Post-Grundpreis</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="customFeeLabel">Kurier-Verzollungsgebühr exkl. MWST (CHF)</span>
+              <input id="customClearanceFeeIn" type="text" inputmode="decimal" autocomplete="off" value="20.00">
+            </label>
+            <label class="field">
+              <span data-text="dutyLabel">Agrar-Zollabgabe laut Tares (CHF, Industrie = 0.00)</span>
+              <input id="estimatedCustomsDutyIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+              <small class="field-hint" data-text="dutyHint">Industriezölle seit 01.01.2024 = 0 %. Zollbeträge ≤ CHF 5.00 werden nicht erhoben.</small>
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">Hilfe, Offizielle Quellen &amp; Lokaler Speicher</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">Schliessen</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">Eingaben in diesem Browser speichern</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Gespeicherte Daten löschen</button>
+      </div>
+      <h3 data-text="sourcesTitle">Offizielle Schweizer Primärquellen (2026)</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">Updates &amp; Offline-Kopie</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Nach Update suchen</button>
+      <p data-text="browserUpdates">Diese Web-App speichert Updates automatisch für die Offline-Nutzung.</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="ch-paket-zoll-offline.html" data-text="offlineLink">Offline-HTML herunterladen</a>
+      <p data-text="downloadHelp">Eigenständige Offline-Datei mit SHA-256 CSP (ohne Internet nutzbar).</p>
+      <details id="versions" class="versions-box">
+        <summary data-text="pastVersionsSummary">Frühere Versionen</summary>
+        <p id="versionNotice" hidden></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/" hidden>Alle Versionen</a>
+      </details>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ch-paket-zoll" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Rückgängig</button>
+  </div>
+</body>
+</html>
