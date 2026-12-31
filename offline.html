@@ -10,7 +10,7 @@
   <meta property="og:title" content="Schweiz Paket-Zoll &amp; Einfuhrsteuer Rechner (2026)">
   <meta property="og:description" content="Präziser BigInt-Rappen-Rechner für Schweizer Online-Shopping-Pakete 2026: BAZG Einfuhrsteuer 8,1%/2,6%, 5-CHF-Grenze, Post CH Verzollung (CHF 13/16 + 3%, max. CHF 70), R-69-02 &amp; DDP.">
   <title>Schweiz Paket-Zoll &amp; Einfuhrsteuer (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-M9anQQpbKRaQdVnm9vevIs48DbS2YDSa5ZsRV16DaG0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-/AJZ9ZYBhpDOSHA4E1QWU5UXAeEgSfy7QKOiYy3evgY=' 'sha256-WOyJ2jmaybaVa1zHhHSPl3PDS1gUt4S609mgjHtMp94=' 'sha256-ED7CozS/tBeO2OpkOyUpAsA356JtQqeXwS4lFd73824='; style-src 'sha256-OraPpkD7nmkjJvTjbE6Zxw/qnnEGKcPTbvTXkqCcdSc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-gO2+0AZ4WgAf4lWm/KCYPq9bKrWn6SKfYg9e5zKbQnA=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-/AJZ9ZYBhpDOSHA4E1QWU5UXAeEgSfy7QKOiYy3evgY=' 'sha256-WOyJ2jmaybaVa1zHhHSPl3PDS1gUt4S609mgjHtMp94=' 'sha256-7uAk+UUfagfXs6N5NT91EVglTrI7R2mVxAAh60DESu8='; style-src 'sha256-OraPpkD7nmkjJvTjbE6Zxw/qnnEGKcPTbvTXkqCcdSc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -899,6 +899,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">Offizielle Schweizer Primärquellen (2026)</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -935,7 +936,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Rückgängig</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1061,7 +1062,8 @@ const messages = {
     toastSaveFailed: 'Speichern im Browser fehlgeschlagen.',
     toastQuotaFail: 'Browser-Speicher voll oder blockiert.',
     toastClearFailed: 'Speicher konnte nicht vollständig gelöscht werden.',
-    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    shareApp: "Diese App teilen"
   },
   en: {
     appTitle: 'Switzerland Parcel Import VAT & Customs',
@@ -1182,7 +1184,8 @@ const messages = {
     toastSaveFailed: 'Could not save to browser storage.',
     toastQuotaFail: 'Browser storage is full or blocked.',
     toastClearFailed: 'Could not clear all saved data.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -10060,6 +10063,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
