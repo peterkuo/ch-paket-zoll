@@ -10,7 +10,7 @@
   <meta property="og:title" content="Schweiz Paket-Zoll &amp; Einfuhrsteuer Rechner (2026)">
   <meta property="og:description" content="Präziser BigInt-Rappen-Rechner für Schweizer Online-Shopping-Pakete 2026: BAZG Einfuhrsteuer 8,1%/2,6%, 5-CHF-Grenze, Post CH Verzollung (CHF 13/16 + 3%, max. CHF 70), R-69-02 &amp; DDP.">
   <title>Schweiz Paket-Zoll &amp; Einfuhrsteuer (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-M9anQQpbKRaQdVnm9vevIs48DbS2YDSa5ZsRV16DaG0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-/AJZ9ZYBhpDOSHA4E1QWU5UXAeEgSfy7QKOiYy3evgY=' 'sha256-WOyJ2jmaybaVa1zHhHSPl3PDS1gUt4S609mgjHtMp94=' 'sha256-ED7CozS/tBeO2OpkOyUpAsA356JtQqeXwS4lFd73824='; style-src 'sha256-Tng2pGoE+r1lSUA/RPTqYKL1dt1KF6JqV65doy+rtMg='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-M9anQQpbKRaQdVnm9vevIs48DbS2YDSa5ZsRV16DaG0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-/AJZ9ZYBhpDOSHA4E1QWU5UXAeEgSfy7QKOiYy3evgY=' 'sha256-WOyJ2jmaybaVa1zHhHSPl3PDS1gUt4S609mgjHtMp94=' 'sha256-ED7CozS/tBeO2OpkOyUpAsA356JtQqeXwS4lFd73824='; style-src 'sha256-OraPpkD7nmkjJvTjbE6Zxw/qnnEGKcPTbvTXkqCcdSc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -618,6 +618,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .field.span-2 { grid-column: span 1; }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   main { width: 100%; max-width: none; }
@@ -914,7 +935,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Rückgängig</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
