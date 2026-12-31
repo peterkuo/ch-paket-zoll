@@ -120,7 +120,8 @@ const messages = {
     toastSavedClear: 'Gespeicherte Daten gelöscht.',
     toastSaveFailed: 'Speichern im Browser fehlgeschlagen.',
     toastQuotaFail: 'Browser-Speicher voll oder blockiert.',
-    toastClearFailed: 'Speicher konnte nicht vollständig gelöscht werden.'
+    toastClearFailed: 'Speicher konnte nicht vollständig gelöscht werden.',
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
   },
   en: {
     appTitle: 'Switzerland Parcel Import VAT & Customs',
@@ -240,7 +241,8 @@ const messages = {
     toastSavedClear: 'Saved data cleared.',
     toastSaveFailed: 'Could not save to browser storage.',
     toastQuotaFail: 'Browser storage is full or blocked.',
-    toastClearFailed: 'Could not clear all saved data.'
+    toastClearFailed: 'Could not clear all saved data.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
